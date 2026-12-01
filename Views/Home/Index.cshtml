@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="home-wrapper">
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Expertos en el cuidado de tu vehículo</h1>
+            <p>Diagnóstico computarizado, mantenimiento preventivo y reparaciones garantizadas para mantener tu auto siempre en marcha.</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn-primary btn-hero" asp-controller="Cuenta" asp-action="Perfil">Ir a Mi Perfil</a>
+            }
+            else
+            {
+                <a class="btn-primary btn-hero" asp-controller="Cuenta" asp-action="Login">Acceder al Portal</a>
+            }
+        </div>
+    </header>
+
+    <section class="servicios-section">
+        <h2>Nuestros Servicios</h2>
+        <p class="subtitle">Soluciones integrales con repuestos originales y técnicos certificados</p>
+        
+        <div class="servicios-grid">
+            <div class="card-servicio">
+                <div class="icon">🛢️</div>
+                <h3>Cambio de Aceite y Filtros</h3>
+                <p>Lubricantes sintéticos y semi-sintéticos de alto rendimiento, reemplazo de filtro de aceite, aire y cabina.</p>
+            </div>
+            <div class="card-servicio">
+                <div class="icon">🛑</div>
+                <h3>Sistema de Frenos</h3>
+                <p>Revisión y cambio de pastillas, rectificación de discos, purga de líquido de frenos y revisión de ABS.</p>
+            </div>
+            <div class="card-servicio">
+                <div class="icon">💻</div>
+                <h3>Diagnóstico Electrónico</h3>
+                <p>Escaneo completo de computadora (OBD-II), lectura de códigos de falla, sensores y sistema eléctrico.</p>
+            </div>
+            <div class="card-servicio">
+                <div class="icon">⚙️</div>
+                <h3>Alineación y Balanceo</h3>
+                <p>Ajuste de suspensión, dirección, rotación de neumáticos y balanceo computarizado para mayor estabilidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-extra">
+        <div class="info-box">
+            <h3>¿Por qué elegirnos?</h3>
+            <ul>
+                <li>✔ Acceso seguro con protección de identidad y control de roles.</li>
+                <li>✔ Garantía escrita en mano de obra y repuestos originales.</li>
+                <li>✔ Transparencia total en costos y diagnósticos técnicos.</li>
+            </ul>
+        </div>
+    </section>
+</div>

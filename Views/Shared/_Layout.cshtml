@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoCare Pro</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">AutoCare<span>Pro</span></div>
+        <ul class="nav-links">
+            <li><a asp-controller="Home" asp-action="Index">Inicio</a></li>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li><a asp-controller="Cuenta" asp-action="Perfil">Mi Perfil</a></li>
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <li><a asp-controller="Admin" asp-action="Usuarios" class="link-admin">Gestión de Usuarios</a></li>
+                }
+
+                <li>
+                    <form asp-controller="Cuenta" asp-action="Logout" method="post" style="display:inline;">
+                        <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li><a asp-controller="Cuenta" asp-action="Login">Iniciar Sesión</a></li>
+                <li><a asp-controller="Cuenta" asp-action="Registro" class="btn-nav">Registrarse</a></li>
+            }
+        </ul>
+    </nav>
+
+    <main class="main-container">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AutoCare Pro - Módulo de Autenticación y Seguridad (ASP.NET Core Identity)</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

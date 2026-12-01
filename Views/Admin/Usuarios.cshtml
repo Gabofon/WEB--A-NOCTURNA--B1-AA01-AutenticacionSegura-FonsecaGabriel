@@ -1,0 +1,82 @@
+﻿@model List<AutoCareIdentity.ViewModels.UsuarioAdminViewModel>
+@{
+    ViewData["Title"] = "Administración de Usuarios";
+}
+
+<div class="admin-container">
+    <div class="admin-header">
+        <div>
+            <h2>Gestión de Usuarios y Roles</h2>
+            <p class="subtitle">Administra permisos y habilitación de cuentas del sistema</p>
+        </div>
+        <span class="badge badge-admin">Panel Administrador</span>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mensaje"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Correo Electrónico</th>
+                        <th>Rol Actual</th>
+                        <th>Estado</th>
+                        <th>Cambiar Rol</th>
+                        <th>Habilitar / Deshabilitar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td><strong>@u.NombreCompleto</strong></td>
+                            <td>@u.Email</td>
+                            <td>
+                                <span class="badge @(u.Rol == "Administrador" ? "badge-admin" : "badge-cliente")">
+                                    @u.Rol
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge @(u.Activo ? "badge-activo" : "badge-inactivo")">
+                                    @(u.Activo ? "Activo" : "Deshabilitado")
+                                </span>
+                            </td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="CambiarRol" method="post" class="inline-form">
+                                    <input type="hidden" name="userId" value="@u.Id" />
+                                    <select name="nuevoRol" class="select-sm">
+                                        <option value="Cliente" selected="@(u.Rol == "Cliente")">Cliente</option>
+                                        <option value="Administrador" selected="@(u.Rol == "Administrador")">Administrador</option>
+                                    </select>
+                                    <button type="submit" class="btn-sm btn-blue">Guardar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="AlternarEstado" method="post" class="inline-form">
+                                    <input type="hidden" name="userId" value="@u.Id" />
+                                    @if (u.Activo)
+                                    {
+                                        <button type="submit" class="btn-sm btn-red">Deshabilitar</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn-sm btn-green">Habilitar</button>
+                                    }
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model AutoCareIdentity.ViewModels.CambiarPasswordViewModel
+@{
+    ViewData["Title"] = "Mi Perfil";
+    var usuario = ViewBag.Usuario as AutoCareIdentity.Data.ApplicationUser;
+    var rolActual = User.IsInRole("Administrador") ? "Administrador" : "Cliente";
+}
+
+<div class="profile-grid">
+    <!-- Datos de la cuenta -->
+    <div class="card">
+        <div class="card-header-flex">
+            <h2>Mi Perfil</h2>
+            <span class="badge @(rolActual == "Administrador" ? "badge-admin" : "badge-cliente")">@rolActual</span>
+        </div>
+        <p class="subtitle">Información de tu cuenta autenticada</p>
+
+        <div class="info-list">
+            <div class="info-item">
+                <span>Nombre Completo:</span>
+                <strong>@usuario?.NombreCompleto</strong>
+            </div>
+            <div class="info-item">
+                <span>Correo Electrónico:</span>
+                <strong>@usuario?.Email</strong>
+            </div>
+            <div class="info-item">
+                <span>Estado de la cuenta:</span>
+                <strong class="text-success">@(usuario?.Activo == true ? "Habilitada" : "Deshabilitada")</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario de cambio de contraseña -->
+    <div class="card">
+        <h2>Cambiar Contraseña</h2>
+        <p class="subtitle">Por seguridad, ingresa tu contraseña actual</p>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">@TempData["Mensaje"]</div>
+        }
+
+        <form asp-controller="Cuenta" asp-action="CambiarPassword" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="input-group">
+                <label asp-for="PasswordActual">Contraseña Actual</label>
+                <input asp-for="PasswordActual" type="password" placeholder="••••••••" />
+                <span asp-validation-for="PasswordActual" class="text-danger"></span>
+            </div>
+
+            <div class="input-group">
+                <label asp-for="NuevaPassword">Nueva Contraseña</label>
+                <input asp-for="NuevaPassword" type="password" placeholder="Mín. 8 caracteres, Mayús, Minús, Número y Símbolo" />
+                <span asp-validation-for="NuevaPassword" class="text-danger"></span>
+            </div>
+
+            <div class="input-group">
+                <label asp-for="ConfirmarPassword">Confirmar Nueva Contraseña</label>
+                <input asp-for="ConfirmarPassword" type="password" placeholder="Repite la nueva contraseña" />
+                <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">Actualizar Contraseña</button>
+        </form>
+    </div>
+</div>

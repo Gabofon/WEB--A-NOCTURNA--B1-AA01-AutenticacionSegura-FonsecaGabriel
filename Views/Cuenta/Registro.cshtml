@@ -1,0 +1,43 @@
+﻿@model AutoCareIdentity.ViewModels.RegistroViewModel
+@{
+    ViewData["Title"] = "Registro de Cliente";
+}
+
+<div class="auth-card">
+    <h2>Crear Cuenta</h2>
+    <p class="subtitle">Regístrate como cliente en AutoCare Pro</p>
+
+    <form asp-controller="Cuenta" asp-action="Registro" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="input-group">
+            <label asp-for="NombreCompleto">Nombre Completo</label>
+            <input asp-for="NombreCompleto" placeholder="Ej: Juan Pérez" />
+            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Email">Correo Electrónico</label>
+            <input asp-for="Email" type="email" placeholder="juan@correo.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Password">Contraseña</label>
+            <input asp-for="Password" type="password" placeholder="Mín. 8 caracteres, Mayús, Minús, Número y Símbolo" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="ConfirmPassword">Confirmar Contraseña</label>
+            <input asp-for="ConfirmPassword" type="password" placeholder="Repite tu contraseña" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Registrarme</button>
+    </form>
+
+    <div class="auth-footer">
+        ¿Ya tienes una cuenta? <a asp-action="Login">Inicia sesión aquí</a>
+    </div>
+</div>

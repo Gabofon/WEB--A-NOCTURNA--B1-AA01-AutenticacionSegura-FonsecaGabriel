@@ -1,0 +1,44 @@
+﻿@model AutoCareIdentity.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="auth-card">
+    <h2>Bienvenido de nuevo</h2>
+    <p class="subtitle">Ingresa tus credenciales para acceder al sistema</p>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mensaje"]</div>
+    }
+
+    <form asp-controller="Cuenta" asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="input-group">
+            <label asp-for="Email">Correo Electrónico</label>
+            <input asp-for="Email" type="email" placeholder="ejemplo@correo.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Password">Contraseña</label>
+            <input asp-for="Password" type="password" placeholder="••••••••" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="checkbox-row">
+            <label class="checkbox-label">
+                <input asp-for="Recordarme" type="checkbox" />
+                Recordarme en este dispositivo
+            </label>
+            <a asp-action="OlvidePassword" class="link-small">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Ingresar</button>
+    </form>
+
+    <div class="auth-footer">
+        ¿No tienes cuenta? <a asp-action="Registro">Regístrate como Cliente</a>
+    </div>
+</div>
