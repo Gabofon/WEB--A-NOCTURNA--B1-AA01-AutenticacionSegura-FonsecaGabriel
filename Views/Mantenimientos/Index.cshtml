@@ -1,0 +1,86 @@
+﻿@model List<AutoCareIdentity.Models.Mantenimiento>
+@{
+    ViewData["Title"] = "Gestión de Mantenimientos";
+}
+
+<div class="admin-container">
+    <div class="admin-header">
+        <div>
+            <h2>Mantenimientos de Vehículos</h2>
+            <p class="subtitle">Registro y seguimiento de órdenes de servicio del taller</p>
+        </div>
+        <a asp-action="Crear" class="btn-primary" style="text-decoration:none;">+ Nuevo Mantenimiento</a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mensaje"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Placa / Vehículo</th>
+                        <th>Tipo de Servicio</th>
+                        <th>Fecha y Hora</th>
+                        <th>Kilometraje</th>
+                        <th>Estado</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@m.PlacaVehiculo</strong><br />
+                                <small style="color:#94a3b8;">@m.VehiculoDetalle</small>
+                            </td>
+                            <td>@m.NombreTipoMantenimiento</td>
+                            <td>
+                                @m.Fecha.ToString("yyyy-MM-dd")<br />
+                                <small style="color:#94a3b8;">@m.Hora.ToString(@"hh\:mm")</small>
+                            </td>
+                            <td>@m.Kilometraje.ToString("N0") km</td>
+                            <td>
+                                <form asp-action="CambiarEstado" method="post" class="inline-form">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <select name="nuevoEstado" class="select-sm" onchange="this.form.submit()">
+                                        <option value="Pendiente" selected="@(m.Estado == "Pendiente")">Pendiente</option>
+                                        <option value="En Proceso" selected="@(m.Estado == "En Proceso")">En Proceso</option>
+                                        <option value="Completado" selected="@(m.Estado == "Completado")">Completado</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td style="max-width:220px; color:#94a3b8;">
+                                @(string.IsNullOrWhiteSpace(m.Observaciones) ? "—" : m.Observaciones)
+                            </td>
+                            <td style="white-space:nowrap;">
+                                <a asp-action="Editar" asp-route-id="@m.Id" class="btn-sm btn-blue" style="text-decoration:none;">Editar</a>
+                                <form asp-action="Eliminar" method="post" style="display:inline;"
+                                      onsubmit="return confirm('¿Está seguro de eliminar el mantenimiento del vehículo @m.PlacaVehiculo?');">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <button type="submit" class="btn-sm btn-red">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (Model.Count == 0)
+            {
+                <p style="text-align:center; padding:2rem; color:#94a3b8;">
+                    No hay mantenimientos registrados. Haz clic en "+ Nuevo Mantenimiento" para comenzar.
+                </p>
+            }
+        </div>
+    </div>
+</div>

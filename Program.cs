@@ -48,6 +48,8 @@ builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<AutoCareIdentity.Repositories.IMantenimientoRepository, AutoCareIdentity.Repositories.MantenimientoRepository>();
+builder.Services.AddScoped<AutoCareIdentity.Services.IMantenimientoService, AutoCareIdentity.Services.MantenimientoService>();
 
 var app = builder.Build();
 
